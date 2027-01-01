@@ -31,7 +31,7 @@ details{border-bottom:1px solid #2b2d3f}summary{padding:12px 0;cursor:pointer;co
 button.btn{font-size:19px;cursor:pointer;height:54px}.cabin{display:grid;gap:8px;max-width:440px}.cabin div{margin-top:14px}[hidden]{display:none!important}
 input{height:48px;padding:0 14px;font:16px Inter,sans-serif;color:#fff;background:#171a2b;border:1px solid #5f4c30}#say{margin-top:16px;color:#e9c27c;min-height:1.6em}
 .scroll{overflow-x:auto;margin:16px 0 36px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid #2b2d3f;white-space:nowrap}th{color:#e9c27c;font-weight:400}
-footer{padding:26px 20px;font-size:14px}footer p{max-width:1200px;margin:auto}
+footer{padding:26px 20px;font-size:14px}footer p{max-width:1200px;margin:auto}.tops{padding-top:16px}.tops img{display:block}
 @media(max-width:820px){.bar{grid-template-columns:repeat(3,1fr)}.bar div:first-child{grid-column:1/-1}.bar div:nth-child(2),.bar div:nth-child(5){border-left:0}.logo{width:100%;line-height:40px}nav{position:static}nav div{gap:0 20px}}
 @media(max-width:1150px){header{background-position:0 0,22% 40%}}
 @media(max-width:620px){header{background:linear-gradient(#0b0d16d9,#0b0d16a6 45%,#0b0d1640 62%,#0b0d16),url(bg.jpg) 60% 40%/cover}.hero{margin-top:0}}
@@ -41,7 +41,7 @@ footer{padding:26px 20px;font-size:14px}footer p{max-width:1200px;margin:auto}
 </style></head><body>
 <nav><div><span class="logo">Sieghardt</span><a href="#events">Ивенты</a><a href="#world">О сервере</a><a href="#coins">Монеты</a><a href="#start">Начать игру</a></div></nav>
 <header id="home"><canvas id="snow" aria-hidden="true"></canvas>
-<div class="hero"><h1>Sieghardt x1500</h1><p>Lineage 2 High Five. Сервер открыт.</p><a class="btn go" href="#start">Начать играть</a><a class="btn" href="#world">О сервере</a></div>
+<div class="hero"><h1>Sieghardt x1500</h1><p>Lineage 2 High Five. Дата старта: 1 января 2027. Сервер открыт.</p><a class="btn go" href="#start">Начать играть</a><a class="btn" href="#world">О сервере</a></div>
 <div class="bar"><div><b class="num">Открыт</b>сервер</div><div><b class="num">x1500</b>опыт и SP</div><div><b class="num">x10</b>адена</div><div><b class="num">x10</b>шанс спойла</div><div><b class="num">x5</b>шанс дропа</div><div><b class="num">85</b>уровень на старте</div></div></header>
 <main>
 <section id="events"><div class="in"><h2>Ивенты каждый день</h2><div class="ev"><div><b class="num">18:00</b><h3>Кролики</h3><p>Превратитесь в кролика и открывайте сундуки, 10 минут.</p></div><div><b class="num">19:00</b><h3>Нашествие Элпи</h3><p>Бейте маленьких Элпи, из них падают подарки.</p></div><div><b class="num">20:00</b><h3>Гонка</h3><p>Запишитесь за 5 минут и бегите к финишу.</p></div><div><b class="num">21:00</b><h3>Команда на команду</h3><p>С 76 уровня, нужно 4 игрока.</p></div></div><p style="margin-top:14px">Время сервера.</p></div></section>
@@ -65,7 +65,7 @@ footer{padding:26px 20px;font-size:14px}footer p{max-width:1200px;margin:auto}
 </ol></div></section>
 
 </main>
-<footer><p>Частный сервер. Не связан с NCSOFT и не одобрен ею. Lineage II — товарный знак NCSOFT.</p></footer>
+<footer><p>Частный сервер. Не связан с NCSOFT и не одобрен ею. Lineage II — товарный знак NCSOFT.</p><p class="tops"><a href="https://l2-top.com" target="_blank" rel="noopener"><img src="https://l2-top.com/img/button1.gif" alt="L2-TOP.COM — Анонсы серверов Lineage 2" title="Рейтинг и новые сервера л2" width="88" height="31" border="0"></a></p></footer>
 <script>{const $=i=>document.getElementById(i);
 const KOP=450,GIFT=[[500,5],[1000,10],[3000,15]],rub=k=>(k/100).toLocaleString('ru-RU',{minimumFractionDigits:k%100?2:0})+' ₽',plus=n=>{let p=0;for(const[a,b]of GIFT)if(n>=a)p=b;return Math.floor(n*p/100)},gifts=n=>GIFT.map(([a,b])=>{const e=document.createElement('div');e.className='gift'+(n>=a?' got':'');for(const t of['от '+a.toLocaleString('ru-RU')+' монет','+'+b+'%']){const s=document.createElement('span');s.textContent=t;e.append(s)}return e}),
 pair=(a,b,f)=>{$(a).oninput=()=>{const n=Math.min(10000,Math.max(10,Number($(a).value)||10));$(b).value=Math.round(Math.log10(n/10)/3*100);f()};$(b).oninput=()=>{const n=10*10**($(b).value/100*3);$(a).value=n<100?Math.round(n/5)*5:n<1000?Math.round(n/50)*50:Math.round(n/500)*500;f()};f()},
