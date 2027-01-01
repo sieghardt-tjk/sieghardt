@@ -54,7 +54,7 @@ footer{padding:26px 20px;font-size:14px}footer p{max-width:1200px;margin:auto}
 <section id="start"><div class="in"><h2>Начать играть</h2><div class="steps">
 <div><h3>Клиент</h3><p>Нужен ваш собственный клиент Lineage 2 High Five.</p></div>
 <div><h3>Патч</h3><p>Уже есть клиент High Five? Скачайте только патч: два файла настроек для папки system и инструкцию.</p><a class="btn go" href="Sieghardt_Patch.zip" download>Скачать патч</a></div>
-<div><h3>Лаунчер</h3><p>Появится здесь к открытию. Он сам настроит вашу игру на наш сервер.</p></div>
+<div><h3>Лаунчер</h3><p>Распакуйте архив, запустите лаунчер и укажите, где у вас игра. Он сам настроит её на наш сервер. Саму игру лаунчер не скачивает.</p><a class="btn go" href="Sieghardt_Launcher.zip" download>Скачать лаунчер</a></div>
 <div><h3>Аккаунт</h3><p>Регистрация откроется вместе с сервером. В игре вас ждёт сундук новичка: броня и оружие +10.</p></div></div></div></section>
 
 </main>
@@ -65,7 +65,7 @@ pair=(a,b,f)=>{$(a).oninput=()=>{const n=Math.min(10000,Math.max(10,Number($(a).
 getText=n=>n.toLocaleString('ru-RU')+' монет'+(plus(n)?' + '+plus(n).toLocaleString('ru-RU')+' в подарок':'');
 pair('bnum','bslide',()=>{const n=Math.floor(Number($('bnum').value)||0),ok=n>=10&&n<=10000;$('bsum').textContent=ok?rub(n*KOP):'—';$('bcalc').textContent=ok?n.toLocaleString('ru-RU')+' × 4,5 ₽':'от 10 до 10 000 монет';$('btjs').textContent=ok?(n/2).toLocaleString('ru-RU')+' сомони':'—';$('bget').textContent=ok?getText(n):'—';$('bgifts').replaceChildren(...gifts(n))});
 $('buy').onsubmit=e=>{e.preventDefault();const n=Number($('bnum').value),t='Здравствуйте! Хочу купить монеты удачи на Sieghardt. Ник: '+$('bnick').value.trim()+'. Получу: '+getText(n)+'. К оплате: '+rub(n*KOP)+' ('+(n/2).toLocaleString('ru-RU')+' сомони). Оплата: Алиф, по номеру телефона. Пришлите, пожалуйста, номер и имя получателя.';
-open(($('buy').way.value==='tg'?'https://t.me/Mansur_190993?text=':'https://wa.me/992904144055?text=')+encodeURIComponent(t),'_blank','noopener')};
+location.href=($('buy').way.value==='tg'?'https://t.me/Mansur_190993?text=':'https://wa.me/992904144055?text=')+encodeURIComponent(t)};
 
 const c=$('snow'),g=c.getContext('2d'),f=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.9,v:.02+Math.random()*.045}));let last=0;
 const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}if(scrollY<h){g.clearRect(0,0,w,h);g.fillStyle='#ffffffb8';for(const s of f){s.y+=s.v*dt;s.x+=Math.sin(t/2600+s.r*9)*.00016;if(s.y>1){s.y=0;s.x=Math.random()}g.beginPath();g.arc(s.x*w,s.y*h,s.r,0,7);g.fill()}}requestAnimationFrame(step)};
