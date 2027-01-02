@@ -41,7 +41,7 @@ async function close(t,kind){
 async function change(u){
   const f=await open(u),re=/^([ \t]*ServerAddr[ \t]*=)[^\r\n]*/gim;
   if(!re.test(f.t))throw Error('address');
-  const t=f.t.replace(re,'$1'+ADDR),out=await close(t,f.kind),back=await open(out);
+  const t=f.t.replace(re,'$1'+ADDR),out=await close(t,f.orig?'111':f.kind),back=await open(out);
   if(back.t!==t)throw Error('check');
   return{out,orig:!!f.orig,same:t===f.t};
 }
