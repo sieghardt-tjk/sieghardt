@@ -45,21 +45,42 @@ async function change(u){
   if(back.t!==t)throw Error('check');
   return{out,orig:!!f.orig,same:t===f.t};
 }
-if(typeof module!=='undefined'){module.exports={change,open};return}
+// What the chosen system folder is. Sizes come from real clients: High Five has Interface.u of about 4.7 MB and item names of 480-700 KB.
+function kind(files){
+  const top=new Map(),all=[];
+  for(const f of files){const p=(f.webkitRelativePath||f.name).toLowerCase().split('/');all.push(...p.slice(1));if(p.length<3)top.set(p[p.length-1],f)}
+  const size=n=>top.has(n)?top.get(n).size:0,mid=(n,a,b)=>size(n)>a&&size(n)<b;
+  if(!top.has('core.dll')&&!top.has('engine.dll')&&!top.has('interface.u'))return{k:'folder'};
+  if(!mid('interface.u',42e5,53e5)||!(mid('itemname-e.dat',48e4,7e5)||mid('itemname-ru.dat',48e4,9e5)))return{k:'other'};
+  if(all.some(n=>/^(iguard|frost|strix|smartguard|lameguard)/.test(n))||!mid('core.dll',85e4,11e5)||!mid('engine.dll',26e6,272e5)||size('l2.exe')>2e6)return{k:'guard'};
+  if(!top.has('l2.exe')||!top.has('l2.ini'))return{k:'part',no:['l2.exe','l2.ini'].filter(n=>!top.has(n))};
+  return{k:'good',ini:top.get('l2.ini')};
+}
+if(typeof module!=='undefined'){module.exports={change,open,kind};return}
 const pick=document.getElementById('ownini'),say=document.getElementById('ownsay');
 if(!pick)return;
-pick.addEventListener('change',async()=>{
-  const f=pick.files[0];if(!f)return;say.className='';
+const dir=document.getElementById('owndir');
+if(dir)dir.addEventListener('change',async()=>{
+  if(!dir.files.length)return;const r=kind(dir.files);dir.value='';
+  if(r.k==='good'){await give(r.ini,'Клиент подходит: это High Five. ');return}
+  say.className='bad';
+  say.textContent=r.k==='folder'?'Это не папка system. Выберите папку system внутри папки игры.':
+    r.k==='other'?'Этот клиент не подойдёт: это не High Five.':
+    r.k==='guard'?'Похоже на High Five, но клиент изменён другим сервером: там своя защита или свои файлы. Наш файл в нём, скорее всего, не сработает. Нужен обычный клиент High Five.':
+    'Клиент неполный: в папке system нет '+r.no.join(' и ')+'.';
+});
+pick.addEventListener('change',()=>{const f=pick.files[0];pick.value='';if(f)give(f,'')});
+async function give(f,intro){
+  say.className='';
   try{
     if(f.name.toLowerCase().replace(/ ?\(\d+\)/,'')!=='l2.ini'||f.size>200000)throw Error('name');
     say.textContent='Готовим файл...';
     const r=await change(new Uint8Array(await f.arrayBuffer())),a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([r.out],{type:'application/octet-stream'}));a.download='l2.ini';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    say.textContent=r.same?'В этом файле уже стоит адрес нашего сервера.':'Готово: новый l2.ini скачан. Положите его в папку system с заменой.'+(r.orig?' Ваш файл от официальной версии игры: если она не запустится, верните старый l2.ini и напишите нам.':'');
+    say.textContent=intro+(r.same?'В этом файле уже стоит адрес нашего сервера.':'Готово: новый l2.ini скачан. Положите его в папку system с заменой.'+(r.orig?' Ваш файл от официальной версии игры: если она не запустится, верните старый l2.ini и напишите нам.':''));
   }catch(e){
     say.className='bad';
     say.textContent=e.message==='name'?'Нужен файл l2.ini из папки system вашей игры.':'Этот файл изменить не получилось. Возьмите готовый архив ниже или пришлите нам свой l2.ini.';
   }
-  pick.value='';
-});
+}
 })();
